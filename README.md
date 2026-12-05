@@ -1,29 +1,17 @@
 # Library Member Usage Groups with Selectable Linkage
 
-**Machine Learning Case Study 101 | Module VII – Unsupervised Learning | CO4**
+**Machine Learning Case Study 101 | Module VII – Unsupervised Learning | CO4**  
+**Student:** Bhuvisha Gohil | **Course:** B.Tech CSE (Second Year)
 
 ---
 
-## 1. Case Study Details
+## 1. Project Overview
 
-| Field | Details |
-| :--- | :--- |
-| **Student Name** | Bhuvisha Gohil |
-| **Course** | B.Tech Computer Science Engineering |
-| **Year** | Second Year |
-| **Subject** | Machine Learning |
-| **Case Study Number** | 101 |
-| **Module / Outcome** | Module VII – Unsupervised Learning \| CO4 |
+College libraries serve students with diverse study habits—some borrow physical books regularly, some rely heavily on digital e-resources, and others struggle with returning books on time. This project applies **Agglomerative Hierarchical Clustering** (Unsupervised Learning) to discover natural library member usage groups and provides a dual-theme **Streamlit** analytics dashboard for librarians.
 
 ---
 
-## 2. Introduction
-
-College libraries serve students with diverse study habits—some borrow physical books regularly, some rely heavily on digital e-resources, and others struggle with returning books on time. This project applies **Agglomerative Hierarchical Clustering** (Unsupervised Learning) to discover natural library member usage groups and provides a modern, dual-theme **Streamlit** analytics dashboard for librarians.
-
----
-
-## 3. Problem Statement
+## 2. Problem Statement
 
 Analyse college library member behaviour across four monthly usage metrics:
 1. `Books_Borrowed_Per_Month`
@@ -31,22 +19,22 @@ Analyse college library member behaviour across four monthly usage metrics:
 3. `Late_Returns`
 4. `E_Resource_Hours`
 
-Apply Hierarchical Clustering (`AgglomerativeClustering`) with **Ward**, **Complete**, and **Average** linkage on standardised features, generate **16 meaningful ML visualisations** (including dendrograms and PCA), and deploy an interactive Streamlit dashboard where the librarian can select the linkage method and number of groups (`2–8`).
+Apply Hierarchical Clustering (`AgglomerativeClustering`) with **Ward**, **Complete**, and **Average** linkage on standardised features, generate **16 meaningful ML visualisations**, and deploy a Streamlit application where the librarian can select the linkage method and number of groups (`2–8`).
 
 ---
 
-## 4. Objectives
+## 3. Objectives
 
 - Generate a reproducible synthetic dataset of 350 college library members (`dataset/library_members.csv`).
 - Perform Exploratory Data Analysis (EDA) with histograms, box plots, scatter plots, and a correlation heatmap.
 - Standardise features with `StandardScaler` prior to Euclidean distance clustering.
 - Implement and compare **Ward**, **Complete**, and **Average** linkage using `AgglomerativeClustering` and SciPy dendrograms.
 - Visualise 4D clusters in 2D using **Principal Component Analysis (PCA)**.
-- Build a multi-page **Streamlit** application with **Blush & Rose** (Light) and **Midnight Blue** (Dark) themes.
+- Build a 9-page **Streamlit** application with **Blush & Rose** (Light) and **Midnight Blue** (Dark) themes.
 
 ---
 
-## 5. Dataset & Feature Descriptions
+## 4. Dataset Description & Features Used
 
 The dataset (`dataset/library_members.csv`) contains **350 records** and **5 columns**, with **0 missing values** and **0 duplicate rows**.
 
@@ -57,6 +45,21 @@ The dataset (`dataset/library_members.csv`) contains **350 records** and **5 col
 | `Visits_Per_Month` | Integer | Physical library visits per month | `0`–`24` |
 | `Late_Returns` | Integer | Number of late book returns | `0`–`9` |
 | `E_Resource_Hours` | Float | Monthly hours spent on digital e-resources | `0.0`–`35.0` |
+
+---
+
+## 5. Machine Learning Algorithm & Hierarchical Clustering
+
+We use **Agglomerative Hierarchical Clustering** (`sklearn.cluster.AgglomerativeClustering`) with `metric="euclidean"` on `StandardScaler`-normalised features:
+1. Every library member starts as an individual cluster (350 clusters).
+2. Pairwise Euclidean distances are computed between clusters.
+3. The two closest clusters are merged using the selected linkage criterion.
+4. Merging repeats until `n_clusters` groups remain.
+
+### Ward, Complete, and Average Linkage
+- **Ward Linkage:** Minimises the increase in total within-cluster variance (Sum of Squared Errors) when merging; yields compact, balanced clusters.
+- **Complete Linkage:** Uses the maximum Euclidean distance between any pair of members across two clusters; forms tight-diameter groups.
+- **Average Linkage:** Uses the mean Euclidean distance across all cross-cluster pairs; balances between Ward and Complete linkage.
 
 ---
 
@@ -73,7 +76,7 @@ The dataset (`dataset/library_members.csv`) contains **350 records** and **5 col
 
 ---
 
-## 7. Project Architecture & Folder Structure
+## 7. Project Folder Structure
 
 ```text
 Library_Member_Clustering/
@@ -95,7 +98,7 @@ Library_Member_Clustering/
 │   ├── library_usage_report.md
 │   └── visualizations/           # 16 generated PNG graphs
 │
-├── screenshots/                  # Manual Streamlit screenshots for GitHub
+├── screenshots/                  # Application screenshots
 ├── ML_Concepts_and_Code_Explanation.md
 ├── README.md
 ├── requirements.txt
@@ -104,60 +107,51 @@ Library_Member_Clustering/
 
 ---
 
-## 8. Machine Learning Methodology
-
-1. **Feature Scaling (`StandardScaler`):** Transforms all 4 features to mean `0` and standard deviation `1` so `E_Resource_Hours` (0–35) does not dominate `Late_Returns` (0–9) in Euclidean distance.
-2. **Hierarchical Clustering (`AgglomerativeClustering`):** Bottom-up clustering starting with 350 singleton clusters and merging closest pairs using `metric="euclidean"`:
-   - **Ward Linkage:** Minimises the increase in within-cluster variance (SSE); yields compact, balanced groups.
-   - **Complete Linkage:** Uses the maximum pairwise distance between clusters; forms tight-diameter groups.
-   - **Average Linkage:** Uses the mean pairwise distance across all cross-cluster pairs; balances between Ward and Complete.
-3. **Dendrograms:** Truncated SciPy dendrograms (`lastp`, `p=30`) visualise the merge hierarchy and distances for each linkage method.
-4. **PCA Visualisation:** Projects 4D scaled features onto 2 Principal Components (`PC1`, `PC2`) with explained variance displayed.
-5. **Cluster Profiling:** Pandas `groupby("Cluster").mean()` computes average usage metrics per cluster for dynamic persona interpretation.
-
----
-
-## 9. Visualization Gallery (16 Graphs)
-
-All 16 graphs are generated in `notebooks/library_clustering.ipynb` and saved in `outputs/visualizations/`:
-- **EDA (01–05):** Books Borrowed Histogram, Library Visits Histogram, Late Returns Histogram, E-Resource Hours Histogram, Feature Correlation Heatmap.
-- **Relationships (06–08):** Books vs Visits Scatter, Books vs E-Resource Hours Scatter, Usage Features Box Plots.
-- **Hierarchical Clustering & PCA (09–16):** Ward Dendrogram, Complete Dendrogram, Average Dendrogram, Cluster Size Comparison Bar Chart, Cluster Profile Grouped Bar Chart, 2D PCA Cluster Scatter Plot, Cluster Percentage Pie Chart, Member Usage Comparison Scatter Plot.
-
----
-
-## 10. Streamlit Dashboard Features & Dual Themes
-
-- **9 Dedicated Pages:** Overview Dashboard, Dataset Explorer, Exploratory Data Analysis, Clustering Studio (with `st.bar_chart`), Visualization Gallery, Linkage Lab, Cluster Profiles, Library Insights, About Project.
-- **Light Mode (Default) — Blush & Rose:** `#FFF1F3` background, `#FFFFFF` cards, `#C76B86` primary rose, `#49313B` text.
-- **Dark Mode — Midnight Blue:** `#101B35` background, `#1B2948` cards, `#91B5FF` primary accent, `#F4F6FC` text.
-- **Session State Persistence:** Theme and active page persist seamlessly across all slider/selectbox interactions.
-
----
-
-## 11. Installation & Execution
+## 8. Installation Instructions
 
 ```bash
-# 1. Navigate to project folder
 cd Library_Member_Clustering
-
-# 2. Create and activate virtual environment
 python3 -m venv .venv
 source .venv/bin/activate
-
-# 3. Install dependencies
 pip install -r requirements.txt
+```
 
-# 4. Run the Jupyter Notebook
+---
+
+## 9. How to Run the Jupyter Notebook
+
+```bash
 jupyter notebook notebooks/library_clustering.ipynb
+```
 
-# 5. Launch the Streamlit Application
+---
+
+## 10. How to Run the Streamlit Application
+
+```bash
 streamlit run app/streamlit_app.py
 ```
 
 ---
 
-## 12. Results, Findings & Cluster Interpretation (`k = 3`)
+## 11. Application Features
+
+- **9 Dedicated Pages:** Overview Dashboard, Dataset Explorer (100 records by default, selectable up to All 350), Exploratory Data Analysis, Clustering Studio (with `st.bar_chart`), Visualization Gallery (all 16 graphs), Linkage Lab (15 ML topics + 3 dendrograms), Cluster Profiles, Library Insights, and About Project.
+- **Dual Coordinated Themes:** **Blush & Rose** (`#FFF1F3` light default) and **Midnight Blue** (`#101B35` dark mode) toggled via a subtle top-right icon button.
+
+---
+
+## 12. Visualizations (16 Graphs in `outputs/visualizations/`)
+
+- **Category A (Distribution):** Books Borrowed, Library Visits, Late Returns, E-Resource Hours histograms.
+- **Category B (Relationships):** Correlation Heatmap, Books vs Visits scatter, Books vs E-Resource Hours scatter, Usage Features box plots.
+- **Category C (Hierarchical Clustering):** Ward, Complete, and Average truncated dendrograms (`p=30`).
+- **Category D (Cluster Analysis):** Cluster Size Comparison bar chart, Cluster Profile grouped bar chart, Cluster Distribution pie chart, Member Usage comparison scatter plot.
+- **Category E (Dimensionality Reduction):** 2D PCA Cluster Scatter Plot with explained variance.
+
+---
+
+## 13. Results, Observations & Librarian Recommendations (`k = 3`)
 
 | Linkage Method | Cluster 0 | Cluster 1 | Cluster 2 | Total |
 | :--- | :---: | :---: | :---: | :---: |
@@ -165,66 +159,54 @@ streamlit run app/streamlit_app.py
 | **Complete** | 160 | 107 | 83 | 350 |
 | **Average** | 160 | 109 | 81 | 350 |
 
-- **Digital Resource Users (160 members):** ~15.68 e-resource hrs/month, 1.84 books, 3.48 visits, 0.49 late returns.
-- **Frequent Borrowers & Regular Visitors (107–109 members):** ~9.9 books/month, ~14.1 visits, ~6.3 e-resource hrs.
-- **Members with Frequent Late Returns (81–83 members):** ~4.6 late returns, ~5.5 books, ~6.5 visits.
+- **Digital Resource Users (160 members):** ~15.68 e-resource hrs/month, 1.84 books, 3.48 visits, 0.49 late returns → *Expand e-journal subscriptions and off-campus access.*
+- **Frequent Borrowers & Regular Visitors (107–109 members):** ~9.9 books/month, ~14.1 visits, ~6.3 e-resource hrs → *Stock multiple textbook copies and reserve quiet study seating.*
+- **Members with Frequent Late Returns (81–83 members):** ~4.6 late returns, ~5.5 books, ~6.5 visits → *Send automated 48-hour due-date reminders and simplify online renewals.*
 
 ---
 
-## 13. Applications, Limitations & Future Improvements
+## 14. Application Screenshots
 
-- **Applications:** Textbook inventory planning, digital e-journal budgeting, and automated overdue reminders.
-- **Limitations:** Uses synthetic data; Agglomerative Clustering has $O(n^2)$ memory complexity on very large datasets.
-- **Future Improvements:** Integrate real anonymised circulation logs and add silhouette score auto-tuning.
+*(Add genuine screenshots captured from the running Streamlit app into `screenshots/` using these exact filenames.)*
+
+### Overview Dashboard
+![Overview Dashboard](screenshots/01-overview-dashboard.png)
+The dashboard presents the project summary, key dataset metrics, and clustering overview in the Blush & Rose light theme.
+
+### Dataset Explorer
+![Dataset Explorer](screenshots/02-dataset-explorer.png)
+Displays 100 of 350 library member records by default with row-count selection, schema info, missing values, and descriptive statistics.
+
+### Exploratory Data Analysis
+![Exploratory Data Analysis](screenshots/03-exploratory-data-analysis.png)
+Interactive Plotly histograms and correlation heatmap exploring library member usage distributions.
+
+### Clustering Studio
+![Clustering Studio](screenshots/04-clustering-studio.png)
+Interactive linkage selector, cluster-count slider, `st.bar_chart` group sizes, percentage distribution, and profile table.
+
+### Visualization Gallery
+![Visualization Gallery](screenshots/05-visualization-gallery.png)
+Vertically scrollable gallery of all 16 Machine Learning visualisations organised across five categories.
+
+### Linkage Lab
+![Linkage Lab](screenshots/06-linkage-lab.png)
+Educational reference covering Hierarchical Clustering, Euclidean Distance, Ward/Complete/Average linkage, and all three dendrograms.
+
+### Cluster Profiles
+![Cluster Profiles](screenshots/07-cluster-profiles.png)
+Pandas `groupby().mean()` profile table, size chart, feature comparison chart, and dynamic cluster interpretations.
+
+### Library Insights
+![Library Insights](screenshots/08-library-insights.png)
+Data-driven library management recommendations tailored to each discovered member cluster.
+
+### Midnight Blue Dark Theme
+![Midnight Blue Dark Theme](screenshots/09-dark-theme.png)
+Coordinated Midnight Blue dark mode toggled via the top-right icon button with full chart and card contrast adaptation.
 
 ---
 
-## 14. Conclusion
+## 15. Conclusion
 
 This case study demonstrates how **Agglomerative Hierarchical Clustering**, **Dendrograms**, **PCA**, and an interactive **Streamlit** dashboard transform library usage data into actionable management insights.
-
----
-
-## 15. Application Screenshots
-
-*(Capture screenshots from the running Streamlit app and save them in `screenshots/` using these filenames.)*
-
-### 1. Overview Dashboard – Light Mode (Blush & Rose)
-<!-- Add overview light mode screenshot here -->
-![Overview Dashboard Light Mode](screenshots/overview_light.png)
-
-### 2. Overview Dashboard – Dark Mode (Midnight Blue)
-<!-- Add overview dark mode screenshot here -->
-![Overview Dashboard Dark Mode](screenshots/overview_dark.png)
-
-### 3. Dataset Explorer
-<!-- Add dataset explorer screenshot here -->
-![Dataset Explorer](screenshots/dataset_explorer.png)
-
-### 4. Exploratory Data Analysis (EDA)
-<!-- Add EDA dashboard screenshot here -->
-![EDA Dashboard](screenshots/eda_dashboard.png)
-
-### 5. Clustering Studio
-<!-- Add clustering studio screenshot here -->
-![Clustering Studio](screenshots/clustering_studio.png)
-
-### 6. Visualization Gallery
-<!-- Add visualization gallery screenshot here -->
-![Visualization Gallery](screenshots/visualization_gallery.png)
-
-### 7. Dendrogram Comparison
-<!-- Add dendrogram comparison screenshot here -->
-![Dendrogram Comparison](screenshots/dendrogram_comparison.png)
-
-### 8. Linkage Lab
-<!-- Add linkage lab screenshot here -->
-![Linkage Lab](screenshots/linkage_lab.png)
-
-### 9. Cluster Profiles
-<!-- Add cluster profiles screenshot here -->
-![Cluster Profiles](screenshots/cluster_profiles.png)
-
-### 10. Library Insights
-<!-- Add library insights screenshot here -->
-![Library Insights](screenshots/library_insights.png)
