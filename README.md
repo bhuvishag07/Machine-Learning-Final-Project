@@ -1,85 +1,426 @@
-# Library Member Usage Groups with Selectable Linkage
+# 📚 Library Member Usage Groups with Selectable Linkage
 
-**Machine Learning Case Study 101 | Module VII – Unsupervised Learning | CO4**  
-**Student:** Bhuvisha Gohil | **Course:** B.Tech CSE (Second Year)
+### Machine Learning | Unsupervised Learning | Hierarchical Clustering
+
+[![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)](https://www.python.org/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Machine%20Learning-orange?logo=scikitlearn)](https://scikit-learn.org/)
+[![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas)](https://pandas.pydata.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Web%20Application-FF4B4B?logo=streamlit)](https://streamlit.io/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter)](https://jupyter.org/)
 
 ---
 
 ## 1. Project Overview
 
-College libraries serve students with diverse study habits—some borrow physical books regularly, some rely heavily on digital e-resources, and others struggle with returning books on time. This project applies **Agglomerative Hierarchical Clustering** (Unsupervised Learning) to discover natural library member usage groups and provides a dual-theme **Streamlit** analytics dashboard for librarians.
+**Library Member Usage Groups with Selectable Linkage** is a Machine Learning project that applies **Agglomerative Hierarchical Clustering** to identify groups of library members based on their usage patterns.
 
----
+A college library has different types of members. Some students frequently borrow books, some visit the library regularly, some use digital resources extensively, while others may have a higher number of late returns.
+
+Analyzing each member individually can make it difficult for librarians to identify common usage patterns.
+
+This project uses unsupervised Machine Learning to group members with similar library usage behavior.
+
+The application allows users to select between three hierarchical clustering linkage methods:
+
+- Ward Linkage
+- Complete Linkage
+- Average Linkage
+
+The results are compared using cluster sizes, feature averages, dendrograms, and visualizations.
+
+The project also includes an interactive Streamlit application that allows users to explore the dataset, experiment with clustering settings, and understand the resulting groups.
 
 ## 2. Problem Statement
 
-Analyse college library member behaviour across four monthly usage metrics:
-1. `Books_Borrowed_Per_Month`
-2. `Visits_Per_Month`
-3. `Late_Returns`
-4. `E_Resource_Hours`
+The college library wants to understand how its members use library facilities and resources.
 
-Apply Hierarchical Clustering (`AgglomerativeClustering`) with **Ward**, **Complete**, and **Average** linkage on standardised features, generate **16 meaningful ML visualisations**, and deploy a Streamlit application where the librarian can select the linkage method and number of groups (`2–8`).
+The available information includes:
 
----
+- Number of books borrowed per month.
+- Number of library visits per month.
+- Number of late book returns.
+- Number of hours spent using electronic resources.
 
-## 3. Objectives
+The objective is to develop a clustering system that groups library members with similar usage patterns.
 
-- Generate a reproducible synthetic dataset of 350 college library members (`dataset/library_members.csv`).
-- Perform Exploratory Data Analysis (EDA) with histograms, box plots, scatter plots, and a correlation heatmap.
-- Standardise features with `StandardScaler` prior to Euclidean distance clustering.
-- Implement and compare **Ward**, **Complete**, and **Average** linkage using `AgglomerativeClustering` and SciPy dendrograms.
-- Visualise 4D clusters in 2D using **Principal Component Analysis (PCA)**.
-- Build a 9-page **Streamlit** application with **Blush & Rose** (Light) and **Midnight Blue** (Dark) themes.
+The system should implement Agglomerative Hierarchical Clustering using Ward, Complete, and Average linkage methods.
 
----
+It should also allow users to change the linkage method and number of clusters, compare the resulting groups, and interpret the findings.
 
-## 4. Dataset Description & Features Used
+**The main goal is to help librarians understand member behavior and make better decisions about library resources and services.**
 
-The dataset (`dataset/library_members.csv`) contains **350 records** and **5 columns**, with **0 missing values** and **0 duplicate rows**.
+## 3. Project Objectives
 
-| Feature | Type | Description | Range |
-| :--- | :--- | :--- | :--- |
-| `Member_ID` | String | Unique member ID (`LIB001`–`LIB350`) | `LIB001`–`LIB350` |
-| `Books_Borrowed_Per_Month` | Integer | Physical books borrowed per month | `0`–`18` |
-| `Visits_Per_Month` | Integer | Physical library visits per month | `0`–`24` |
-| `Late_Returns` | Integer | Number of late book returns | `0`–`9` |
-| `E_Resource_Hours` | Float | Monthly hours spent on digital e-resources | `0.0`–`35.0` |
+1. Generate a synthetic dataset containing approximately 350 library members.
+2. Analyze library usage patterns using four numerical features.
+3. Preprocess the dataset before applying clustering.
+4. Apply feature scaling using StandardScaler.
+5. Implement Agglomerative Hierarchical Clustering.
+6. Compare Ward, Complete, and Average linkage methods.
+7. Visualize hierarchical relationships using dendrograms.
+8. Analyze cluster sizes and feature averages.
+9. Build an interactive Streamlit application.
+10. Provide meaningful insights and recommendations for library management.
 
----
+## 4. Dataset Description
 
-## 5. Machine Learning Algorithm & Hierarchical Clustering
+The project uses a synthetic dataset representing approximately 350 library members.
 
-We use **Agglomerative Hierarchical Clustering** (`sklearn.cluster.AgglomerativeClustering`) with `metric="euclidean"` on `StandardScaler`-normalised features:
-1. Every library member starts as an individual cluster (350 clusters).
-2. Pairwise Euclidean distances are computed between clusters.
-3. The two closest clusters are merged using the selected linkage criterion.
-4. Merging repeats until `n_clusters` groups remain.
+Each record represents one library member.
 
-### Ward, Complete, and Average Linkage
-- **Ward Linkage:** Minimises the increase in total within-cluster variance (Sum of Squared Errors) when merging; yields compact, balanced clusters.
-- **Complete Linkage:** Uses the maximum Euclidean distance between any pair of members across two clusters; forms tight-diameter groups.
-- **Average Linkage:** Uses the mean Euclidean distance across all cross-cluster pairs; balances between Ward and Complete linkage.
+### Dataset Features
 
----
+| Feature | Description | Data Type |
+|---|---|---|
+| Member_ID | Unique member identifier | Identifier |
+| Books_Borrowed_Per_Month | Number of books borrowed monthly | Numerical |
+| Visits_Per_Month | Number of monthly library visits | Numerical |
+| Late_Returns | Number of late book returns | Numerical |
+| E_Resource_Hours | Hours spent using digital resources | Numerical |
 
-## 6. Technologies Used
+### Dataset Characteristics
 
-- **Python 3.11**
-- **Pandas & NumPy** — Data processing, synthetic data generation, `groupby().mean()` profiling
-- **Matplotlib & Seaborn** — 16 static publication-quality visualisations in the notebook
-- **SciPy** — Hierarchical linkage matrix and dendrograms
-- **Scikit-learn** — `StandardScaler`, `AgglomerativeClustering`, and `PCA`
-- **Plotly** — Interactive theme-aware charts in Streamlit
-- **Streamlit** — 9-page analytics web application with custom CSS themes
-- **Jupyter Notebook** — Executable end-to-end ML analysis
+- Approximately 350 records.
+- Four numerical clustering features.
+- One member identifier column.
+- Synthetic data generated for educational purposes.
 
----
+**Note:** Member_ID is used to identify records and is not included as a clustering feature.
 
-## 7. Project Folder Structure
+### Dataset File
+
+`dataset/library_members.csv`
+
+## 5. Machine Learning Concepts Used
+
+### 5.1 Unsupervised Learning
+
+Unsupervised Learning is a Machine Learning approach in which a model discovers patterns in data without being provided with predefined output labels.
+
+In this project, the algorithm is not told which student belongs to which category. Instead, it discovers groups based on similarities in library usage behavior.
+
+### 5.2 Clustering
+
+Clustering is the process of dividing data points into groups called clusters.
+
+Members with similar usage patterns are grouped together.
+
+For example, students who frequently borrow books and visit the library may be grouped together.
+
+### 5.3 Hierarchical Clustering
+
+Hierarchical Clustering is an unsupervised learning technique that creates a hierarchy of clusters.
+
+It represents the relationships between data points in a tree-like structure called a dendrogram.
+
+Two main approaches are:
+
+- Agglomerative Clustering: Bottom-up approach.
+- Divisive Clustering: Top-down approach.
+
+This project uses Agglomerative Hierarchical Clustering.
+
+### 5.4 Agglomerative Clustering
+
+Agglomerative Clustering starts by treating every data point as an individual cluster.
+
+The algorithm repeatedly merges the closest clusters until the required clustering structure is obtained.
+
+**Working steps:**
+
+1. Treat every library member as an individual cluster.
+2. Calculate distances between clusters.
+3. Identify the closest clusters.
+4. Merge the closest clusters according to the selected linkage method.
+5. Recalculate distances between the newly formed clusters.
+6. Repeat the merging process.
+7. Obtain the required number of clusters.
+
+### 5.5 Euclidean Distance
+
+Euclidean Distance measures the straight-line distance between two points.
+
+It is used to measure how different two library members are based on their numerical features.
+
+For two points:
+
+\[
+P=(x_1,y_1), \quad Q=(x_2,y_2)
+\]
+
+The formula is:
+
+\[
+d(P,Q)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}
+\]
+
+A smaller distance indicates greater similarity in the measured feature space.
+
+### 5.6 Feature Scaling — StandardScaler
+
+The dataset contains features measured on different scales.
+
+For example, books borrowed and e-resource hours may have different numerical ranges.
+
+StandardScaler transforms the features so that each has approximately:
+
+- Mean = 0
+- Standard deviation = 1
+
+Formula:
+
+\[
+z=\frac{x-\mu}{\sigma}
+\]
+
+Where:
+
+- \(x\) = Original value
+- \(\mu\) = Mean
+- \(\sigma\) = Standard deviation
+- \(z\) = Standardized value
+
+Scaling prevents features with larger numerical ranges from dominating distance calculations.
+
+## 6. Linkage Methods
+
+Linkage determines how the distance between two clusters is calculated.
+
+The project compares three linkage methods.
+
+### 6.1 Ward Linkage
+
+Ward Linkage merges clusters by minimizing the increase in within-cluster variance.
+
+It aims to create compact clusters with relatively similar members.
+
+**Key characteristics:**
+
+- Minimizes the increase in within-cluster sum of squares.
+- Often produces compact groups.
+- Useful when identifying relatively homogeneous groups.
+- In Scikit-learn, Ward linkage requires Euclidean distance.
+
+### 6.2 Complete Linkage
+
+Complete Linkage calculates the distance between two clusters using the maximum distance between any pair of points belonging to different clusters.
+
+Formula:
+
+\[
+D(A,B)=\max_{a\in A,b\in B}d(a,b)
+\]
+
+**Key characteristics:**
+
+- Considers the farthest pair of points.
+- Encourages compact and separated clusters.
+- Can be sensitive to distant observations.
+
+### 6.3 Average Linkage
+
+Average Linkage calculates the average distance between all pairs of points belonging to two different clusters.
+
+Formula:
+
+\[
+D(A,B)=\frac{1}{|A||B|}
+\sum_{a\in A}\sum_{b\in B}d(a,b)
+\]
+
+**Key characteristics:**
+
+- Uses average pairwise distance.
+- Considers all cross-cluster point pairs.
+- Provides a compromise between single and complete linkage behavior.
+
+### 6.4 Linkage Comparison
+
+| Method | Distance Criterion | Main Characteristic |
+|---|---|---|
+| Ward | Increase in within-cluster variance | Compact clusters |
+| Complete | Maximum pairwise distance | Controls maximum cluster spread |
+| Average | Average pairwise distance | Considers overall pairwise distances |
+
+The project compares the actual results of these methods to understand how the selected linkage affects cluster formation.
+
+## 7. Dendrogram
+
+A dendrogram is a tree-like diagram used to visualize hierarchical clustering.
+
+It shows how individual data points or clusters are progressively merged.
+
+**Important elements:**
+
+- Leaves represent individual observations.
+- Branches represent cluster combinations.
+- Vertical merge heights represent the distance or linkage criterion at which clusters are joined.
+- Cutting the dendrogram at a selected height can produce a chosen number of clusters.
+
+The project generates dendrograms for:
+
+1. Ward Linkage
+2. Complete Linkage
+3. Average Linkage
+
+These visualizations help compare how different linkage methods form hierarchical groups.
+
+## 8. Technologies and Libraries
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Jupyter Notebook | Machine Learning implementation and experimentation |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical operations |
+| Scikit-learn | Scaling and hierarchical clustering |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualizations |
+| SciPy | Hierarchical clustering and dendrograms |
+| Streamlit | Interactive web application |
+
+## 9. Project Workflow
+
+The project follows these steps:
+
+1. Generate the synthetic library dataset.
+2. Load the dataset using Pandas.
+3. Inspect the dataset structure and numerical features.
+4. Check missing values and duplicate records.
+5. Select the four numerical features.
+6. Apply StandardScaler.
+7. Calculate hierarchical clustering using different linkage methods.
+8. Generate dendrograms.
+9. Assign cluster labels.
+10. Calculate cluster sizes.
+11. Calculate average feature values using Pandas GroupBy.
+12. Compare the three linkage methods.
+13. Visualize the results.
+14. Present the results through the Streamlit application.
+
+## 10. Application Features
+
+The Streamlit application provides an interactive interface for exploring the complete project.
+
+### Overview Dashboard
+
+Displays the project introduction, dataset summary, and important clustering information.
+
+### Dataset Explorer
+
+Allows users to inspect library member records and explore dataset information.
+
+### Exploratory Data Analysis
+
+Provides distributions, feature relationships, correlation analysis, and other statistical visualizations.
+
+### Clustering Studio
+
+Allows users to select:
+
+- Ward Linkage
+- Complete Linkage
+- Average Linkage
+
+Users can also change the number of clusters and inspect the resulting groups.
+
+### Visualization Gallery
+
+Provides a dedicated collection of project graphs organized into categories:
+
+- Dataset Distribution
+- Feature Relationships
+- Hierarchical Clustering
+- Cluster Analysis
+- Dimensionality Reduction
+
+### Linkage Lab
+
+Explains the three linkage methods and provides dendrogram comparisons.
+
+### Cluster Profiles
+
+Displays cluster sizes, average feature values, and group interpretations.
+
+### Library Insights
+
+Provides recommendations based on the observed member usage patterns.
+
+### About Project
+
+Contains project information, methodology, and implementation details.
+
+## 11. Visualizations
+
+The project includes the following visualizations:
+
+| No. | Visualization | Purpose |
+|---|---|---|
+| 1 | Books Borrowed Distribution | Understand borrowing frequency |
+| 2 | Monthly Visits Distribution | Analyze library visits |
+| 3 | Late Returns Distribution | Understand late-return patterns |
+| 4 | E-resource Hours Distribution | Analyze digital resource usage |
+| 5 | Correlation Heatmap | Examine feature relationships |
+| 6 | Books vs Visits Scatter Plot | Compare borrowing and visiting behavior |
+| 7 | Books vs E-resource Hours | Compare physical and digital resource usage |
+| 8 | Feature Box Plots | Examine feature spread and outliers |
+| 9 | Ward Dendrogram | Visualize Ward hierarchical merging |
+| 10 | Complete Dendrogram | Visualize Complete hierarchical merging |
+| 11 | Average Dendrogram | Visualize Average hierarchical merging |
+| 12 | Cluster Size Comparison | Compare group sizes |
+| 13 | Cluster Profile Comparison | Compare feature averages |
+| 14 | PCA Cluster Visualization | Visualize clusters in reduced dimensions |
+| 15 | Cluster Distribution | Examine cluster membership distribution |
+| 16 | Member Usage Scatter Plot | Explore member usage patterns |
+
+## 12. Cluster Analysis and Results
+
+After clustering, each library member receives a cluster assignment.
+
+The resulting groups are analyzed using Pandas GroupBy operations.
+
+Example:
+
+```python
+cluster_profiles = df.groupby("Cluster").mean(numeric_only=True)
+```
+
+This calculates the average numerical feature values for each cluster.
+
+The analysis includes:
+
+- Number of members in each cluster.
+- Average number of books borrowed.
+- Average monthly visits.
+- Average late returns.
+- Average e-resource usage hours.
+
+The three linkage methods are compared based on their resulting cluster sizes and feature profiles.
+
+**Note:** Actual numerical findings should be taken from the generated project output files rather than assumed in advance.
+
+## 13. Librarian Insights and Recommendations
+
+The clustering results can help library administrators understand different member usage patterns.
+
+Possible applications include:
+
+- Identifying members who frequently borrow physical books.
+- Understanding students with frequent library visits.
+- Identifying patterns associated with late returns.
+- Understanding digital resource usage.
+- Planning library engagement programs.
+- Improving allocation of physical and digital resources.
+
+Recommendations should be based on the actual cluster profiles produced by the model.
+
+## 14. Project Folder Structure
 
 ```text
 Library_Member_Clustering/
+│
+├── app/
+│   └── streamlit_app.py
 │
 ├── dataset/
 │   ├── generate_dataset.py
@@ -88,134 +429,204 @@ Library_Member_Clustering/
 ├── notebooks/
 │   └── library_clustering.ipynb
 │
-├── app/
-│   ├── streamlit_app.py
-│   └── theme.py
-│
 ├── outputs/
 │   ├── linkage_comparison.csv
 │   ├── cluster_profiles.csv
 │   ├── library_usage_report.md
-│   └── visualizations/           # 16 generated PNG graphs
+│   └── visualizations/
 │
-├── screenshots/                  # Application screenshots
+├── screenshots/
+│   ├── 01-overview-dashboard.png
+│   ├── 02-dataset-explorer.png
+│   ├── 03-exploratory-data-analysis.png
+│   ├── 04-clustering-studio.png
+│   ├── 05-visualization-gallery.png
+│   ├── 06-linkage-lab.png
+│   ├── 07-cluster-profiles.png
+│   ├── 08-library-insights.png
+│   └── 09-dark-theme.png
+│
 ├── ML_Concepts_and_Code_Explanation.md
 ├── README.md
-├── requirements.txt
-└── .gitignore
+└── requirements.txt
 ```
 
----
+## 15. Installation and Setup
 
-## 8. Installation Instructions
+### Prerequisites
+
+Install the following:
+
+- Python 3.x
+- pip
+- Git
+- Jupyter Notebook
+
+### Step 1: Clone the Repository
 
 ```bash
-cd Library_Member_Clustering
+git clone https://github.com/bhuvishag07/Machine-Learning-Final-Project.git
+```
+
+### Step 2: Navigate to the Project
+
+```bash
+cd Machine-Learning-Final-Project
+```
+
+If the project folder is nested inside the repository, navigate to the folder containing `app/`, `dataset/`, and `notebooks/`.
+
+### Step 3: Create a Virtual Environment
+
+```bash
 python3 -m venv .venv
+```
+
+### Step 4: Activate the Environment
+
+For macOS and Linux:
+
+```bash
 source .venv/bin/activate
+```
+
+For Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### Step 5: Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
----
+## 16. Running the Project
 
-## 9. How to Run the Jupyter Notebook
+### Run the Jupyter Notebook
 
 ```bash
 jupyter notebook notebooks/library_clustering.ipynb
 ```
 
----
+Execute the notebook cells sequentially to inspect the dataset, preprocess features, perform clustering, and generate visualizations.
 
-## 10. How to Run the Streamlit Application
+### Run the Streamlit Application
 
 ```bash
 streamlit run app/streamlit_app.py
 ```
 
----
+The application will open in your default browser.
 
-## 11. Application Features
+If it does not open automatically, visit:
 
-- **9 Dedicated Pages:** Overview Dashboard, Dataset Explorer (100 records by default, selectable up to All 350), Exploratory Data Analysis, Clustering Studio (with `st.bar_chart`), Visualization Gallery (all 16 graphs), Linkage Lab (15 ML topics + 3 dendrograms), Cluster Profiles, Library Insights, and About Project.
-- **Dual Coordinated Themes:** **Blush & Rose** (`#FFF1F3` light default) and **Midnight Blue** (`#101B35` dark mode) toggled via a subtle top-right icon button.
+```text
+http://localhost:8501
+```
 
----
+## 17. Output Files
 
-## 12. Visualizations (16 Graphs in `outputs/visualizations/`)
+The project generates and maintains the following outputs:
 
-- **Category A (Distribution):** Books Borrowed, Library Visits, Late Returns, E-Resource Hours histograms.
-- **Category B (Relationships):** Correlation Heatmap, Books vs Visits scatter, Books vs E-Resource Hours scatter, Usage Features box plots.
-- **Category C (Hierarchical Clustering):** Ward, Complete, and Average truncated dendrograms (`p=30`).
-- **Category D (Cluster Analysis):** Cluster Size Comparison bar chart, Cluster Profile grouped bar chart, Cluster Distribution pie chart, Member Usage comparison scatter plot.
-- **Category E (Dimensionality Reduction):** 2D PCA Cluster Scatter Plot with explained variance.
+| File | Description |
+|---|---|
+| `library_members.csv` | Synthetic library member dataset |
+| `linkage_comparison.csv` | Comparison of linkage methods |
+| `cluster_profiles.csv` | Average feature values for clusters |
+| `library_usage_report.md` | Librarian-oriented interpretation |
+| `visualizations/` | Generated graphs and diagrams |
 
----
+## 18. Limitations
 
-## 13. Results, Observations & Librarian Recommendations (`k = 3`)
+- The dataset is synthetic and does not represent actual student records.
+- Clustering results depend on the selected linkage method and number of clusters.
+- Cluster labels represent groups, not predefined student categories.
+- The results identify patterns but do not establish cause-and-effect relationships.
+- Recommendations should be interpreted in the context of the generated dataset.
 
-| Linkage Method | Cluster 0 | Cluster 1 | Cluster 2 | Total |
-| :--- | :---: | :---: | :---: | :---: |
-| **Ward** | 160 | 83 | 107 | 350 |
-| **Complete** | 160 | 107 | 83 | 350 |
-| **Average** | 160 | 109 | 81 | 350 |
+## 19. Conclusion
 
-- **Digital Resource Users (160 members):** ~15.68 e-resource hrs/month, 1.84 books, 3.48 visits, 0.49 late returns → *Expand e-journal subscriptions and off-campus access.*
-- **Frequent Borrowers & Regular Visitors (107–109 members):** ~9.9 books/month, ~14.1 visits, ~6.3 e-resource hrs → *Stock multiple textbook copies and reserve quiet study seating.*
-- **Members with Frequent Late Returns (81–83 members):** ~4.6 late returns, ~5.5 books, ~6.5 visits → *Send automated 48-hour due-date reminders and simplify online renewals.*
+This project demonstrates how Unsupervised Machine Learning can be used to discover patterns in library member behavior.
 
----
+By applying Agglomerative Hierarchical Clustering, the project groups members based on borrowing frequency, library visits, late returns, and digital resource usage.
 
-## 14. Application Screenshots
+The implementation compares Ward, Complete, and Average linkage methods to understand how different merging criteria influence cluster formation.
 
+The Jupyter Notebook demonstrates the Machine Learning workflow, while the Streamlit application provides an interactive environment for dataset exploration, clustering, visualization, and interpretation.
 
-
-### Overview Dashboard
-![Overview Dashboard](<img width="2906" height="1758" alt="CC0BFAD8-02F3-454C-81E5-F3E04659CC7F" src="https://github.com/user-attachments/assets/c8433319-472f-4f8b-9a67-179d4b3609c1" />
-)
-The dashboard presents the project summary, key dataset metrics, and clustering overview in the Blush & Rose light theme.
-
-### Dataset Explorer
-![Dataset Explorer](<img width="2902" height="1708" alt="ECF5BE34-D9C9-4725-8F3F-8C471923AF8C" src="https://github.com/user-attachments/assets/98ff3de2-8f84-4847-a1cf-f37367ec101a" />
-)
-Displays 100 of 350 library member records by default with row-count selection, schema info, missing values, and descriptive statistics.
-
-### Exploratory Data Analysis
-![Exploratory Data Analysis](<img width="2940" height="1646" alt="A9EE51A6-8E58-40EB-9FE3-41A59470B9E2" src="https://github.com/user-attachments/assets/ed92d9c1-0d58-46f0-9eb8-fa1a9488334c" />
-)
-Interactive Plotly histograms and correlation heatmap exploring library member usage distributions.
-
-### Clustering Studio
-![Clustering Studio](<img width="2940" height="1672" alt="703BB891-32E0-4470-8BF9-D6C10D8D0070" src="https://github.com/user-attachments/assets/85966409-1aa5-4d48-a8c4-bbb45504eac7" />
-)
-Interactive linkage selector, cluster-count slider, `st.bar_chart` group sizes, percentage distribution, and profile table.
-
-### Visualization Gallery
-![Visualization Gallery](<img width="2882" height="1538" alt="5FEE743B-C927-4C2F-969E-0DC02E0A9D1F" src="https://github.com/user-attachments/assets/0fc7a24d-21de-4dc7-a792-bde6ec519c75" />
-)
-Vertically scrollable gallery of all 16 Machine Learning visualisations organised across five categories.
-
-### Linkage Lab
-![Linkage Lab](<img width="2940" height="1608" alt="6332BF76-EBFC-4FC7-8323-C513B8BEF439" src="https://github.com/user-attachments/assets/df471dac-025e-4c7d-aea9-cec9bac2d9bc" />
-)
-Educational reference covering Hierarchical Clustering, Euclidean Distance, Ward/Complete/Average linkage, and all three dendrograms.
-
-### Cluster Profiles
-![Cluster Profiles](<img width="2940" height="1588" alt="4E79DF36-F78A-4A1E-BA67-AE880897DDD7" src="https://github.com/user-attachments/assets/04486f85-3082-4523-941c-a22425224c77" />
-)
-Pandas `groupby().mean()` profile table, size chart, feature comparison chart, and dynamic cluster interpretations.
-
-### Library Insights
-![Library Insights](<img width="2940" height="1594" alt="9733648E-C141-4ED6-9DDA-898B633C1863" src="https://github.com/user-attachments/assets/a77b0fdb-5cfb-49c2-886a-d3b2295da544" />
-)
-Data-driven library management recommendations tailored to each discovered member cluster.
-
-### Midnight Blue Dark Theme
-![Midnight Blue Dark Theme](<img width="2940" height="1658" alt="30ABDDA6-E7B7-4B96-86E6-8F934466045D" src="https://github.com/user-attachments/assets/c13bd687-eadb-49a1-ada1-a7e0275284ef" />
-)
-Coordinated Midnight Blue dark mode toggled via the top-right icon button with full chart and card contrast adaptation.
+The project shows how data analysis and clustering techniques can support more informed library management decisions.
 
 ---
 
-## 15. Conclusion
+# 20. Application Screenshots
 
-This case study demonstrates how **Agglomerative Hierarchical Clustering**, **Dendrograms**, **PCA**, and an interactive **Streamlit** dashboard transform library usage data into actionable management insights.
+The following screenshots demonstrate the different sections of the Streamlit application.
+
+### 20.1 Overview Dashboard
+
+![Overview Dashboard](<img width="2906" height="1758" alt="CC0BFAD8-02F3-454C-81E5-F3E04659CC7F" src="https://github.com/user-attachments/assets/2ec793cb-a700-42b6-b540-b455064ae808" />
+)
+
+The dashboard introduces the project and presents important dataset and clustering information.
+
+### 20.2 Dataset Explorer
+
+![Dataset Explorer](<img width="1156" height="680" alt="ECF5BE34-D9C9-4725-8F3F-8C471923AF8C_1_105_c" src="https://github.com/user-attachments/assets/84b3e08b-2391-41aa-b709-6343d281ee2a" />
+)
+
+Displays library member records, dataset structure, descriptive statistics, and data quality information.
+
+### 20.3 Exploratory Data Analysis
+
+![Exploratory Data Analysis](screenshots/03-exploratory-data-analysis.png)
+
+Shows feature distributions, correlations, and relationships between library usage variables.
+
+### 20.4 Clustering Studio
+
+![Clustering Studio](screenshots/04-clustering-studio.png)
+
+Provides interactive linkage selection, cluster-count adjustment, and clustering results.
+
+### 20.5 Visualization Gallery
+
+![Visualization Gallery](screenshots/05-visualization-gallery.png)
+
+Displays the collection of graphs and diagrams generated throughout the project.
+
+### 20.6 Linkage Lab
+
+![Linkage Lab](screenshots/06-linkage-lab.png)
+
+Explains Ward, Complete, and Average linkage methods and compares their hierarchical structures.
+
+### 20.7 Cluster Profiles
+
+![Cluster Profiles](screenshots/07-cluster-profiles.png)
+
+Displays cluster sizes, feature averages, and usage-pattern interpretations.
+
+### 20.8 Library Insights
+
+![Library Insights](screenshots/08-library-insights.png)
+
+Presents librarian-oriented insights and recommendations based on the clustering results.
+
+### 20.9 Midnight Blue Theme
+
+![Midnight Blue Theme](screenshots/09-dark-theme.png)
+
+Demonstrates the application's alternate Midnight Blue theme.
+
+---
+
+## 21. Repository
+
+**GitHub Repository:**  
+https://github.com/bhuvishag07/Machine-Learning-Final-Project
+
+---
+
+**Academic Project — Machine Learning, Module VII: Unsupervised Learning**
