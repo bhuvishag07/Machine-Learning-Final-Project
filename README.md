@@ -167,42 +167,51 @@ streamlit run app/streamlit_app.py
 
 ## 14. Application Screenshots
 
-*(Add genuine screenshots captured from the running Streamlit app into `screenshots/` using these exact filenames.)*
+
 
 ### Overview Dashboard
-![Overview Dashboard](screenshots/01-overview-dashboard.png)
+![Overview Dashboard](<img width="2906" height="1758" alt="CC0BFAD8-02F3-454C-81E5-F3E04659CC7F" src="https://github.com/user-attachments/assets/c8433319-472f-4f8b-9a67-179d4b3609c1" />
+)
 The dashboard presents the project summary, key dataset metrics, and clustering overview in the Blush & Rose light theme.
 
 ### Dataset Explorer
-![Dataset Explorer](screenshots/02-dataset-explorer.png)
+![Dataset Explorer](<img width="2902" height="1708" alt="ECF5BE34-D9C9-4725-8F3F-8C471923AF8C" src="https://github.com/user-attachments/assets/98ff3de2-8f84-4847-a1cf-f37367ec101a" />
+)
 Displays 100 of 350 library member records by default with row-count selection, schema info, missing values, and descriptive statistics.
 
 ### Exploratory Data Analysis
-![Exploratory Data Analysis](screenshots/03-exploratory-data-analysis.png)
+![Exploratory Data Analysis](<img width="2940" height="1646" alt="A9EE51A6-8E58-40EB-9FE3-41A59470B9E2" src="https://github.com/user-attachments/assets/ed92d9c1-0d58-46f0-9eb8-fa1a9488334c" />
+)
 Interactive Plotly histograms and correlation heatmap exploring library member usage distributions.
 
 ### Clustering Studio
-![Clustering Studio](screenshots/04-clustering-studio.png)
+![Clustering Studio](<img width="2940" height="1672" alt="703BB891-32E0-4470-8BF9-D6C10D8D0070" src="https://github.com/user-attachments/assets/85966409-1aa5-4d48-a8c4-bbb45504eac7" />
+)
 Interactive linkage selector, cluster-count slider, `st.bar_chart` group sizes, percentage distribution, and profile table.
 
 ### Visualization Gallery
-![Visualization Gallery](screenshots/05-visualization-gallery.png)
+![Visualization Gallery](<img width="2882" height="1538" alt="5FEE743B-C927-4C2F-969E-0DC02E0A9D1F" src="https://github.com/user-attachments/assets/0fc7a24d-21de-4dc7-a792-bde6ec519c75" />
+)
 Vertically scrollable gallery of all 16 Machine Learning visualisations organised across five categories.
 
 ### Linkage Lab
-![Linkage Lab](screenshots/06-linkage-lab.png)
+![Linkage Lab](<img width="2940" height="1608" alt="6332BF76-EBFC-4FC7-8323-C513B8BEF439" src="https://github.com/user-attachments/assets/df471dac-025e-4c7d-aea9-cec9bac2d9bc" />
+)
 Educational reference covering Hierarchical Clustering, Euclidean Distance, Ward/Complete/Average linkage, and all three dendrograms.
 
 ### Cluster Profiles
-![Cluster Profiles](screenshots/07-cluster-profiles.png)
+![Cluster Profiles](<img width="2940" height="1588" alt="4E79DF36-F78A-4A1E-BA67-AE880897DDD7" src="https://github.com/user-attachments/assets/04486f85-3082-4523-941c-a22425224c77" />
+)
 Pandas `groupby().mean()` profile table, size chart, feature comparison chart, and dynamic cluster interpretations.
 
 ### Library Insights
-![Library Insights](screenshots/08-library-insights.png)
+![Library Insights](<img width="2940" height="1594" alt="9733648E-C141-4ED6-9DDA-898B633C1863" src="https://github.com/user-attachments/assets/a77b0fdb-5cfb-49c2-886a-d3b2295da544" />
+)
 Data-driven library management recommendations tailored to each discovered member cluster.
 
 ### Midnight Blue Dark Theme
-![Midnight Blue Dark Theme](screenshots/09-dark-theme.png)
+![Midnight Blue Dark Theme](<img width="2940" height="1658" alt="30ABDDA6-E7B7-4B96-86E6-8F934466045D" src="https://github.com/user-attachments/assets/c13bd687-eadb-49a1-ada1-a7e0275284ef" />
+)
 Coordinated Midnight Blue dark mode toggled via the top-right icon button with full chart and card contrast adaptation.
 
 ---
