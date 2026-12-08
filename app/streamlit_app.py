@@ -29,6 +29,7 @@ APP_DIR = Path(__file__).resolve().parent
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
+from evaluation import build_evaluation_dataframe, evaluate_train_test
 from theme import apply_custom_css, get_theme, style_plotly_figure
 
 
@@ -54,6 +55,7 @@ NAV_PAGES = [
     ("🎯 Clustering Studio", "Clustering Studio"),
     ("🖼️ Visualization Gallery", "Visualization Gallery"),
     ("🔬 Linkage Lab", "Linkage Lab"),
+    ("📈 Model Evaluation", "Model Evaluation"),
     ("👥 Cluster Profiles", "Cluster Profiles"),
     ("💡 Library Insights", "Library Insights"),
     ("📘 About Project", "About Project"),
@@ -641,6 +643,104 @@ def page_linkage_lab(df, scaled_features, n_clusters, theme):
     )
 
 
+def page_model_evaluation(df, selected_linkage_label, n_clusters, theme):
+    """7. Model Evaluation — 80:20 split, nearest-centroid test assignment, and metrics."""
+    st.subheader("Model Training, Testing & Evaluation")
+
+    with st.expander("80:20 Training & Testing Methodology (Nearest-Centroid Approximation)", expanded=True):
+        st.markdown(
+            """
+            Because `AgglomerativeClustering` does **not** have a native `.predict()` method for unseen data:
+            1. The 350 members are split **80:20** (`280` training, `70` held-out testing, `random_state=42`).
+            2. `StandardScaler` is fit on the **training data only**, then applied to both splits to prevent data leakage.
+            3. `AgglomerativeClustering` (`metric="euclidean"`) is fit on the scaled training set.
+            4. Cluster centroids are computed from the training cluster assignments in scaled space.
+            5. Held-out test members are assigned to their **nearest training-cluster centroid** using Euclidean distance.
+            """
+        )
+
+    active_res = evaluate_train_test(
+        df,
+        FEATURE_COLUMNS,
+        linkage_method=selected_linkage_label.lower(),
+        n_clusters=n_clusters,
+    )
+    train_m = active_res["train_metrics"]
+    test_m = active_res["test_metrics"]
+
+    st.markdown(f"### Live Metrics: {selected_linkage_label} Linkage (`k = {n_clusters}`)")
+    if not train_m["valid"] or not test_m["valid"]:
+        st.warning("Evaluation metrics require at least 2 clusters and fewer clusters than samples.")
+    else:
+        c1, c2, c3 = st.columns(3)
+        c1.metric(
+            "Test Silhouette Score (↑ better)",
+            f"{test_m['silhouette']:.4f}",
+            delta=f"Train: {train_m['silhouette']:.4f}",
+        )
+        c2.metric(
+            "Test Davies-Bouldin (↓ better)",
+            f"{test_m['davies_bouldin']:.4f}",
+            delta=f"Train: {train_m['davies_bouldin']:.4f}",
+        )
+        c3.metric(
+            "Test Calinski-Harabasz (↑ better)",
+            f"{test_m['calinski_harabasz']:.2f}",
+            delta=f"Train: {train_m['calinski_harabasz']:.2f}",
+        )
+
+    st.markdown(f"### Linkage Comparison at `k = {n_clusters}` (Train 80% vs Test 20%)")
+    k_eval_df = build_evaluation_dataframe(df, cluster_counts=(n_clusters,))
+    st.dataframe(k_eval_df, use_container_width=True)
+
+    test_only = k_eval_df[k_eval_df["Split"] == "Test (20% Nearest-Centroid)"]
+    col_s, col_d = st.columns(2)
+    with col_s:
+        fig_sil = px.bar(
+            test_only,
+            x="Linkage",
+            y="Silhouette_Score",
+            color="Linkage",
+            title=f"Held-Out Test Silhouette Score (k = {n_clusters})",
+            color_discrete_sequence=theme["palette"],
+        )
+        st.plotly_chart(style_plotly_figure(fig_sil, theme), use_container_width=True)
+    with col_d:
+        fig_db = px.bar(
+            test_only,
+            x="Linkage",
+            y="Davies_Bouldin_Index",
+            color="Linkage",
+            title=f"Held-Out Test Davies-Bouldin Index (k = {n_clusters})",
+            color_discrete_sequence=theme["palette"],
+        )
+        st.plotly_chart(style_plotly_figure(fig_db, theme), use_container_width=True)
+
+    st.markdown("### Evaluation Trend Across Cluster Counts (`k = 2` to `6`)")
+    multi_eval = build_evaluation_dataframe(df, cluster_counts=(2, 3, 4, 5, 6))
+    multi_test = multi_eval[multi_eval["Split"] == "Test (20% Nearest-Centroid)"]
+    fig_trend = px.line(
+        multi_test,
+        x="Cluster_Count",
+        y="Silhouette_Score",
+        color="Linkage",
+        markers=True,
+        title="Held-Out Test Silhouette Score Across k = 2 to 6",
+        color_discrete_sequence=theme["palette"],
+    )
+    st.plotly_chart(style_plotly_figure(fig_trend, theme), use_container_width=True)
+
+    with st.expander("Metric Definitions & Nearest-Centroid Limitations"):
+        st.markdown(
+            """
+            - **Silhouette Score (`-1` to `+1`, higher is better):** Measures how close each member is to its own cluster compared to the nearest neighbouring cluster.
+            - **Davies-Bouldin Index (`>= 0`, lower is better):** Ratio of within-cluster scatter to between-cluster separation.
+            - **Calinski-Harabasz Index (higher is better):** Ratio of between-cluster dispersion to within-cluster dispersion.
+            - **Limitation:** Nearest-centroid assignment approximates spherical decision boundaries around training clusters and is not a native hierarchical merge on test points.
+            """
+        )
+
+
 def page_cluster_profiles(df, clustered_df, cluster_profiles, selected_linkage_label, theme):
     """7. Cluster Profiles — Table, Size Chart, Feature Comparison Chart & Interpretations."""
     st.subheader(f"Cluster Profiles ({selected_linkage_label} Linkage)")
@@ -777,6 +877,8 @@ def main():
         page_visualization_gallery(df, scaled_features, clustered_df, cluster_profiles, selected_linkage_label, n_clusters, theme)
     elif active == "Linkage Lab":
         page_linkage_lab(df, scaled_features, n_clusters, theme)
+    elif active == "Model Evaluation":
+        page_model_evaluation(df, selected_linkage_label, n_clusters, theme)
     elif active == "Cluster Profiles":
         page_cluster_profiles(df, clustered_df, cluster_profiles, selected_linkage_label, theme)
     elif active == "Library Insights":

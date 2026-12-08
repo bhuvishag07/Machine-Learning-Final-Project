@@ -535,6 +535,8 @@ The project generates and maintains the following outputs:
 | `library_members.csv` | Synthetic library member dataset |
 | `linkage_comparison.csv` | Comparison of linkage methods |
 | `cluster_profiles.csv` | Average feature values for clusters |
+| `model_evaluation.csv` | 80:20 train-test evaluation metrics (`k = 2` to `6`) |
+| `model_evaluation_report.md` | Detailed model evaluation methodology & results |
 | `library_usage_report.md` | Librarian-oriented interpretation |
 | `visualizations/` | Generated graphs and diagrams |
 
@@ -622,7 +624,48 @@ Demonstrates the application's alternate Midnight Blue theme.
 
 ---
 
-## 21. Repository
+## 21. Training, Testing & Model Evaluation
+
+Because `AgglomerativeClustering` does not provide a native `.predict()` method for unseen data, the project uses an **80:20 train-test evaluation strategy** without data leakage:
+
+1. Split the 350 members **80:20** (`280` training, `70` held-out testing, `random_state=42`).
+2. Fit `StandardScaler` on the **training set only**, then transform both training and test sets.
+3. Fit `AgglomerativeClustering` (`metric="euclidean"`) on the scaled training set.
+4. Compute training cluster centroids in scaled space.
+5. Assign held-out test members to their **nearest training-cluster centroid** using Euclidean distance (nearest-centroid assignment approximation).
+6. Evaluate both splits using **Silhouette Score** (↑ better), **Davies-Bouldin Index** (↓ better), and **Calinski-Harabasz Index** (↑ better).
+
+### Actual Held-Out Test Set Results (`k = 3`, 70 Test Members)
+
+| Linkage | Cluster Count | Silhouette Score | Davies-Bouldin Index | Calinski-Harabasz Index |
+| :--- | :---: | :---: | :---: | :---: |
+| Ward | 3 | 0.5022 | 0.6752 | 73.80 |
+| Complete | 3 | 0.5022 | 0.6752 | 73.80 |
+| Average | 3 | 0.5022 | 0.6752 | 73.80 |
+
+*(Across `k = 2` to `6`, `k = 4` achieves the highest test Silhouette `0.5604` and lowest Davies-Bouldin `0.5656` for all three linkages, matching the 4 underlying member personas. At `k = 5` and `k = 6`, Average and Complete outperform Ward on Silhouette and Davies-Bouldin. Full metrics are saved in `outputs/model_evaluation.csv` and `outputs/model_evaluation_report.md`.)*
+
+---
+
+## 22. Online Deployment (Streamlit Community Cloud)
+
+This repository is prepared for deployment on **Streamlit Community Cloud** ([https://share.streamlit.io/](https://share.streamlit.io/)):
+
+- **Main Entry Point:** `app/streamlit_app.py`
+- **Dependencies:** Listed in `requirements.txt`
+- **Paths:** All file paths use `pathlib.Path(__file__).resolve().parent.parent` (no hardcoded local paths or `.venv` dependency).
+
+### Deployment Steps
+1. Sign in to [https://share.streamlit.io/](https://share.streamlit.io/) with GitHub.
+2. Click **Create app** → **Yup, I have an app**.
+3. Select repository `bhuvishag07/Machine-Learning-Final-Project`, branch `main`, and main file path `app/streamlit_app.py`.
+4. Click **Deploy!**
+
+- **Live Deployment URL:** *Pending manual deployment on Streamlit Community Cloud*
+
+---
+
+## 23. Repository
 
 **GitHub Repository:**  
 https://github.com/bhuvishag07/Machine-Learning-Final-Project

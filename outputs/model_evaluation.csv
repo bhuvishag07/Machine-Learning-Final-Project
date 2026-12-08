@@ -1,0 +1,31 @@
+Linkage,Cluster_Count,Split,Samples,Silhouette_Score,Davies_Bouldin_Index,Calinski_Harabasz_Index
+Ward,2,Train (80%),280,0.4381,1.0035,234.89
+Ward,2,Test (20% Nearest-Centroid),70,0.4385,0.9994,58.26
+Complete,2,Train (80%),280,0.4381,1.0035,234.89
+Complete,2,Test (20% Nearest-Centroid),70,0.4385,0.9994,58.26
+Average,2,Train (80%),280,0.4381,1.0035,234.89
+Average,2,Test (20% Nearest-Centroid),70,0.4385,0.9994,58.26
+Ward,3,Train (80%),280,0.5153,0.7196,316.33
+Ward,3,Test (20% Nearest-Centroid),70,0.5022,0.6752,73.8
+Complete,3,Train (80%),280,0.5153,0.7196,316.33
+Complete,3,Test (20% Nearest-Centroid),70,0.5022,0.6752,73.8
+Average,3,Train (80%),280,0.5153,0.7196,316.33
+Average,3,Test (20% Nearest-Centroid),70,0.5022,0.6752,73.8
+Ward,4,Train (80%),280,0.5635,0.5995,434.11
+Ward,4,Test (20% Nearest-Centroid),70,0.5604,0.5656,108.77
+Complete,4,Train (80%),280,0.5635,0.5995,434.11
+Complete,4,Test (20% Nearest-Centroid),70,0.5604,0.5656,108.77
+Average,4,Train (80%),280,0.5635,0.5995,434.11
+Average,4,Test (20% Nearest-Centroid),70,0.5604,0.5656,108.77
+Ward,5,Train (80%),280,0.5031,0.8309,376.14
+Ward,5,Test (20% Nearest-Centroid),70,0.4467,1.2071,82.59
+Complete,5,Train (80%),280,0.5146,0.7413,360.44
+Complete,5,Test (20% Nearest-Centroid),70,0.4872,0.5593,84.03
+Average,5,Train (80%),280,0.5146,0.7413,360.44
+Average,5,Test (20% Nearest-Centroid),70,0.4872,0.5593,84.03
+Ward,6,Train (80%),280,0.4048,1.1388,338.3
+Ward,6,Test (20% Nearest-Centroid),70,0.357,1.5211,72.5
+Complete,6,Train (80%),280,0.4046,1.0514,312.02
+Complete,6,Test (20% Nearest-Centroid),70,0.3971,0.8678,74.42
+Average,6,Train (80%),280,0.4286,0.7064,292.15
+Average,6,Test (20% Nearest-Centroid),70,0.4402,0.5376,73.69
