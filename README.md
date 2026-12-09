@@ -9,6 +9,7 @@
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter)](https://jupyter.org/)
 
 ---
+## Deployment link : https://machine-learning-final-project-a6sgyhfv4prnhzsptv7fey.streamlit.app/   
 
 ## 1. Project Overview
 
