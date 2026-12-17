@@ -20,7 +20,7 @@ THEMES = {
         "accent": "#E9A1B5",
         "badge_text": "#FFFFFF",
         "text": "#49313B",
-        "muted": "#947484",
+        "muted": "#7D5E6D",
         "border": "#F2D4DD",
         "color_scheme": "light",
         "palette": ["#C76B86", "#7E57C2", "#2F855A", "#D97706", "#3182CE", "#E53E3E", "#319795", "#B7791F"],
@@ -52,17 +52,29 @@ def get_theme():
 
 
 def apply_custom_css(theme):
-    """Inject coordinated CSS styling for every Streamlit component in the active theme."""
+    """Inject coordinated CSS styling for layout, sidebar navigation, and theme consistency."""
     st.markdown(
         f"""
         <style>
-        /* Root colour scheme and Streamlit theme variables */
+        /* Root colour scheme, Streamlit variables, and Glide DataFrame variables */
         :root, .stApp {{
             color-scheme: {theme["color_scheme"]};
             --primary-color: {theme["primary"]};
             --background-color: {theme["bg"]};
             --secondary-background-color: {theme["card"]};
             --text-color: {theme["text"]};
+            --gdg-bg-cell: {theme["card"]};
+            --gdg-bg-cell-medium: {theme["secondary_bg"]};
+            --gdg-bg-header: {theme["secondary_bg"]};
+            --gdg-bg-header-has-focus: {theme["secondary_bg"]};
+            --gdg-bg-header-hovered: {theme["border"]};
+            --gdg-text-dark: {theme["text"]};
+            --gdg-text-medium: {theme["muted"]};
+            --gdg-text-light: {theme["muted"]};
+            --gdg-text-header: {theme["text"]};
+            --gdg-border-color: {theme["border"]};
+            --gdg-horizontal-border-color: {theme["border"]};
+            --gdg-accent-color: {theme["primary"]};
         }}
 
         /* Main application background and body typography */
@@ -70,8 +82,13 @@ def apply_custom_css(theme):
             background-color: {theme["bg"]} !important;
             color: {theme["text"]} !important;
         }}
+        section[data-testid="stMain"] .block-container {{
+            padding-top: 2rem !important;
+            padding-bottom: 2.5rem !important;
+            max-width: 1280px;
+        }}
 
-        /* Streamlit top header, toolbar, and decoration strip */
+        /* Streamlit top header, toolbar, and sidebar toggle button */
         header[data-testid="stHeader"],
         div[data-testid="stToolbar"],
         div[data-testid="stDecoration"],
@@ -87,18 +104,42 @@ def apply_custom_css(theme):
             color: {theme["text"]} !important;
             fill: {theme["text"]} !important;
         }}
+        button[data-testid="stExpandSidebarButton"],
+        button[data-testid="stSidebarCollapseButton"] {{
+            background-color: {theme["card"]} !important;
+            color: {theme["primary"]} !important;
+            border: 1px solid {theme["border"]} !important;
+            border-radius: 8px !important;
+        }}
 
-        /* Sidebar styling */
-        section[data-testid="stSidebar"],
-        section[data-testid="stSidebar"] > div {{
+        /* Sidebar positioning, scrolling, and navigation styling */
+        section[data-testid="stSidebar"] {{
             background-color: {theme["sidebar"]} !important;
             border-right: 1px solid {theme["border"]} !important;
+            min-width: 260px;
+        }}
+        section[data-testid="stSidebar"] > div {{
+            background-color: {theme["sidebar"]} !important;
+            overflow-y: auto !important;
+            padding-top: 1rem !important;
         }}
         section[data-testid="stSidebar"] * {{
             color: {theme["text"]} !important;
         }}
+        section[data-testid="stSidebar"] div[data-testid="stRadio"] > div {{
+            gap: 0.25rem !important;
+        }}
+        section[data-testid="stSidebar"] div[data-testid="stRadio"] label {{
+            padding: 0.42rem 0.65rem !important;
+            border-radius: 8px !important;
+            width: 100% !important;
+            transition: background-color 0.15s ease;
+        }}
+        section[data-testid="stSidebar"] div[data-testid="stRadio"] label:hover {{
+            background-color: {theme["card"]} !important;
+        }}
 
-        /* Headings and body text */
+        /* Headings, body text, and captions */
         h1, h2, h3, h4, h5, h6, p, li, label, span, div[data-testid="stMarkdownContainer"] {{
             color: {theme["text"]};
         }}
@@ -106,7 +147,7 @@ def apply_custom_css(theme):
             color: {theme["muted"]} !important;
         }}
 
-        /* Selectbox & Text Inputs (inside main area and sidebar) */
+        /* Selectbox & Text Inputs */
         div[data-baseweb="select"] > div,
         div[data-baseweb="input"] > div,
         div[data-baseweb="base-input"] > div,
@@ -128,7 +169,7 @@ def apply_custom_css(theme):
             fill: {theme["text"]} !important;
         }}
 
-        /* Selectbox Dropdown Popover & Menu Options (rendered in body portal) */
+        /* Selectbox Dropdown Popover & Menu Options */
         div[data-baseweb="popover"],
         div[data-baseweb="popover"] > div,
         div[data-baseweb="menu"],
@@ -137,7 +178,7 @@ def apply_custom_css(theme):
             color: {theme["text"]} !important;
             border: 1px solid {theme["border"]} !important;
             border-radius: 10px !important;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22) !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
         }}
         li[role="option"],
         ul[role="listbox"] li,
@@ -154,43 +195,39 @@ def apply_custom_css(theme):
             font-weight: 600 !important;
         }}
 
-        /* Tooltips */
+        /* Tooltips, Radio buttons, and Sliders */
         div[data-baseweb="tooltip"],
         div[role="tooltip"] {{
             background-color: {theme["secondary_bg"]} !important;
             color: {theme["text"]} !important;
             border: 1px solid {theme["border"]} !important;
         }}
-
-        /* Radio buttons and Sliders */
         div[data-testid="stRadio"] label,
         div[data-testid="stSlider"] label,
         div[data-testid="stSlider"] div {{
             color: {theme["text"]} !important;
         }}
 
-        /* Custom card container */
+        /* Custom cards and Hero banner */
         .custom-card {{
             background-color: {theme["card"]};
             border: 1px solid {theme["border"]};
             border-radius: 14px;
             padding: 1.15rem 1.3rem;
             margin-bottom: 1rem;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
         }}
         .custom-card h4 {{
             margin-top: 0;
             color: {theme["primary"]} !important;
         }}
-
-        /* Hero banner */
         .hero-banner {{
             background: linear-gradient(135deg, {theme["card"]} 0%, {theme["secondary_bg"]} 100%);
             border: 1px solid {theme["border"]};
             border-left: 6px solid {theme["primary"]};
             border-radius: 16px;
-            padding: 1.35rem 1.6rem;
-            margin-bottom: 1.25rem;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.1rem;
         }}
         .hero-badge {{
             display: inline-block;
@@ -209,7 +246,8 @@ def apply_custom_css(theme):
             border: 1px solid {theme["border"]} !important;
             border-radius: 12px;
             padding: 0.9rem 1rem;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            overflow: visible !important;
         }}
         div[data-testid="stMetricValue"] {{
             color: {theme["primary"]} !important;
@@ -238,7 +276,8 @@ def apply_custom_css(theme):
         div[data-testid="stExpander"],
         div[data-testid="stExpander"] details,
         div[data-testid="stExpander"] summary,
-        div[data-testid="stExpander"] summary:hover {{
+        div[data-testid="stExpander"] summary:hover,
+        div[data-testid="stExpanderDetails"] {{
             background-color: {theme["card"]} !important;
             color: {theme["text"]} !important;
             border-color: {theme["border"]} !important;
@@ -289,7 +328,7 @@ def apply_custom_css(theme):
 
 
 def style_plotly_figure(fig, theme):
-    """Apply active theme colours to any Plotly figure."""
+    """Apply active theme colours to any Plotly figure (axes, legend, hover, and backgrounds)."""
     fig.update_layout(
         template=theme["plotly_template"],
         paper_bgcolor=theme["card"],
@@ -301,9 +340,37 @@ def style_plotly_figure(fig, theme):
             bordercolor=theme["border"],
             borderwidth=1,
             font=dict(color=theme["text"]),
+            title_font=dict(color=theme["text"]),
         ),
-        margin=dict(l=40, r=25, t=50, b=40),
+        hoverlabel=dict(
+            bgcolor=theme["card"],
+            bordercolor=theme["border"],
+            font=dict(color=theme["text"]),
+        ),
+        coloraxis_colorbar=dict(
+            tickfont=dict(color=theme["text"]),
+            title_font=dict(color=theme["text"]),
+        ),
+        margin=dict(l=40, r=25, t=55, b=40),
     )
-    fig.update_xaxes(gridcolor=theme["border"], zerolinecolor=theme["border"])
-    fig.update_yaxes(gridcolor=theme["border"], zerolinecolor=theme["border"])
+    fig.update_xaxes(
+        gridcolor=theme["border"],
+        linecolor=theme["border"],
+        zerolinecolor=theme["border"],
+        tickfont=dict(color=theme["text"]),
+        title_font=dict(color=theme["text"]),
+    )
+    fig.update_yaxes(
+        gridcolor=theme["border"],
+        linecolor=theme["border"],
+        zerolinecolor=theme["border"],
+        tickfont=dict(color=theme["text"]),
+        title_font=dict(color=theme["text"]),
+    )
     return fig
+
+
+def render_plotly_chart(fig, theme):
+    """Style a Plotly figure for the active theme and render it with theme=None."""
+    styled_fig = style_plotly_figure(fig, theme)
+    st.plotly_chart(styled_fig, theme=None, width="stretch")
